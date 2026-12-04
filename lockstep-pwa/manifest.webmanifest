@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "LockStep",
+  "short_name": "LockStep",
+  "description": "LockStep – system Mr Lock",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1C2C64",
+  "theme_color": "#1C2C64",
+  "icons": [
+    { "src": "icons/lockstep-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/lockstep-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/lockstep-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

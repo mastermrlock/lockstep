@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LockStep</title>
+<meta name="description" content="LockStep – system Mr Lock">
+<meta name="theme-color" content="#1C2C64">
+<meta name="apple-mobile-web-app-title" content="LockStep">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/lockstep-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/lockstep-192.png">
+<link rel="apple-touch-icon" href="icons/lockstep-180.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1C2C64; overflow: hidden; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+  /* Ramka na cały ekran; padding na wycięcie aparatu/pasek gestów w trybie pełnoekranowym. */
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #1C2C64; box-sizing: border-box;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .screen { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; background: #1C2C64;
+            padding: 24px; transition: opacity .3s; z-index: 2; }
+  .screen[hidden] { display: none; }
+  .screen.fade { opacity: 0; pointer-events: none; }
+  .screen img { width: 88px; height: 88px; border-radius: 20px; }
+  .screen h1 { margin: 12px 0 4px; font-size: 26px; }
+  .screen p { margin: 6px 0; opacity: .85; max-width: 320px; }
+  .spin { width: 28px; height: 28px; margin: 18px auto 0; border: 3px solid rgba(255,255,255,.25); border-top-color: #05ABF1;
+          border-radius: 50%; animation: s 0.9s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .btn { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 10px; border: 0; background: #05ABF1;
+         color: #0B1638; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .link { color: #9FDCFF; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } .screen { transition: none; } }
+</style>
+</head>
+<body>
+<iframe id="app" title="LockStep" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
+
+<div class="screen" id="splash">
+  <div>
+    <img src="icons/lockstep-180.png" alt="">
+    <h1>LockStep</h1>
+    <div class="spin" role="status" aria-label="Wczytywanie"></div>
+    <p id="slow" hidden>Wczytywanie trwa dłużej niż zwykle…</p>
+  </div>
+</div>
+
+<div class="screen" id="offline" hidden>
+  <div>
+    <img src="icons/lockstep-180.png" alt="">
+    <h1>Brak internetu</h1>
+    <p>LockStep potrzebuje połączenia, bo dane są w arkuszu Google. Sprawdź Wi-Fi lub dane komórkowe.</p>
+    <button class="btn" id="retry" type="button">Spróbuj ponownie</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>
